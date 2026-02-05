@@ -1,0 +1,54 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.footer {
+  background-color: $blue; 
+  color: $white;
+  padding: $spacing-lg $spacing-xl;
+  margin-top: auto;
+  
+  display: flex;
+  align-items: center;
+
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-lg;
+    text-align: center;
+    padding: $spacing-lg;
+  }
+}
+
+
+.leftSection {
+    flex: 0 0 auto;
+}
+
+.centerSection {
+    flex: 1; 
+    text-align: center; 
+    font-size: $font-size-sm;
+    opacity: 0.8;
+}
+
+.rightSection {
+    flex: 0 0 auto;
+    display: flex;
+    gap: $spacing-md;
+}
+
+
+.footerLogo {
+    height: 40px; 
+}
+
+.socialIcon {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s, opacity 0.2s;
+    cursor: pointer;
+
+    &:hover {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+}

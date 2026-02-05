@@ -1,0 +1,120 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.home {
+  width: 100%;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 85vh;
+  padding: 0;
+
+  @include mobile {
+    display: flex;
+    flex-direction: column-reverse;
+    min-height: auto;
+    padding: $spacing-lg 0;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: $spacing-xl $spacing-lg $spacing-xl 10%;
+
+  @include mobile {
+    padding: $spacing-md;
+    text-align: center;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 3rem;
+    color: $color-primary;
+    margin-bottom: $spacing-md;
+    line-height: 1.2;
+
+    @include mobile {
+      font-size: 2rem;
+    }
+  }
+
+  p {
+    font-size: $font-size-lg;
+    color: $color-text-light;
+    margin-bottom: $spacing-lg;
+    max-width: 500px;
+  }
+}
+
+.ctaButton {
+  background-color: $color-primary;
+  color: $white;
+  padding: 15px 40px;
+  border-radius: 30px;
+  font-size: $font-size-md;
+  font-weight: bold;
+  transition: transform 0.2s, background-color 0.2s;
+  width: fit-content;
+
+  &:hover {
+    transform: scale(1.05);
+    background-color: darken($color-primary, 10%);
+  }
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  @include mobile {
+    height: 300px;
+    margin-bottom: $spacing-md;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.stats {
+  background-color: $white;
+  padding: $spacing-xl 0;
+  display: flex;
+  justify-content: center;
+  gap: $spacing-xl;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+
+  @include mobile {
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-md;
+  }
+}
+
+.card {
+  text-align: center;
+  padding: $spacing-lg;
+  border: 1px solid $light-bg;
+  border-radius: 10px;
+  min-width: 200px;
+
+  h3 {
+    font-size: $font-size-xl;
+    color: $color-primary;
+    font-weight: 800;
+  }
+
+  p {
+    color: $color-text-main;
+    font-size: $font-size-md;
+  }
+}
